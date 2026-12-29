@@ -1,5 +1,5 @@
 // Service worker: keeps the whole guide available offline
-var CACHE = 'nich-podkormki-v5';
+var CACHE = 'nich-podkormki-v6';
 var CORE = [
   '.',
   'index.html',
