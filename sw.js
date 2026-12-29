@@ -1,7 +1,7 @@
 // Service worker: весь гайд доступен офлайн, но страница (HTML) при каждом
 // открытии сверяется с сервером в обход кэша — иначе GitHub Pages (max-age=600)
 // и старый кэш SW показывали пользователям устаревшие копии до 10+ минут.
-var CACHE = 'nich-podkormki-v7';
+var CACHE = 'nich-podkormki-v8';
 var CORE = [
   '.',
   'index.html',
