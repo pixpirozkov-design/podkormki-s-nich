@@ -218,7 +218,7 @@ body.night .pest-add button{color:#0D0F1D}
 .startinfo{margin-top:12px;padding:12px 14px;background:var(--sage);border:1px solid var(--sage-line);border-radius:14px;font-size:13px}
 .startinfo b{color:var(--forest)}
 .prod{flex-wrap:wrap}
-.seg{display:flex;gap:6px;flex-basis:100%;margin:8px 0 2px;flex-wrap:wrap}
+.seg{display:flex;gap:6px;flex-basis:100%;margin:8px 0 2px;flex-wrap:wrap;justify-content:space-between}
 .seg button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;font-family:var(--sans);color:var(--muted);cursor:pointer;min-height:34px;transition:.2s}
 .seg button.on{background:var(--forest);border-color:var(--forest);color:#fff}
 body.night .seg button.on{color:#0D0F1D}
@@ -349,7 +349,7 @@ body.night .setup .sp{color:#E9E7F2}
 /* ── нижняя шторка дня ── */
 .backdrop{position:fixed;inset:0;background:rgba(20,22,40,.45);opacity:0;pointer-events:none;transition:opacity var(--dur-mid) var(--ease-out);z-index:40}
 .backdrop.open{opacity:1;pointer-events:auto;will-change:opacity} .backdrop.noptr{pointer-events:none}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:color-mix(in srgb, var(--card) 96%, transparent);border-radius:20px 20px 0 0;padding:8px 18px calc(16px + env(safe-area-inset-bottom));transform:translate3d(0,105%,0);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform 220ms var(--ease-exit);max-height:72vh;overflow-y:auto;box-shadow:0 -6px 30px rgba(20,22,40,.25)}
+.sheet{position:fixed;display:flex;flex-direction:column;left:0;right:0;bottom:0;z-index:50;background:color-mix(in srgb, var(--card) 96%, transparent);border-radius:20px 20px 0 0;padding:8px 18px calc(16px + env(safe-area-inset-bottom));transform:translate3d(0,105%,0);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform 220ms var(--ease-exit);max-height:72vh;overflow:hidden;box-shadow:0 -6px 30px rgba(20,22,40,.25)}
 body.night .sheet{background:color-mix(in srgb, var(--card) 96%, transparent)}
 .sheet.open{transform:translate3d(0,0,0);transition:transform 340ms var(--ease-out)}
 .sheet.dragging,.sheet.animating{will-change:transform}
@@ -362,7 +362,11 @@ body.night .sheet{background:color-mix(in srgb, var(--card) 96%, transparent)}
 .task .dot{width:12px;height:12px;border-radius:4px;flex:none;margin-top:4px}
 .task .tt{font-weight:800;font-size:14.5px;color:var(--ink)}
 .task .tm{font-size:12.5px;color:var(--muted);margin-top:2px}
-.sheetbtns{display:flex;gap:9px;margin-top:16px}
+#shBody{overflow-y:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+.sheet>.grip,.sheet>h3,.sheet>.sub{flex-shrink:0}
+
+.sheetbtns{display:flex;gap:9px;margin-top:16px;flex-shrink:0}
 .sheetbtns button{flex:1;min-height:48px;border-radius:14px;font-family:var(--sans);font-size:14px;font-weight:800;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;transform:translate3d(0,0,0);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform var(--dur-fast) var(--ease-out),opacity 180ms ease;-webkit-tap-highlight-color:transparent}
 .sheetbtns button:active{transform:translate3d(0,0,0) scale(.96)}
 #btnStart{background:linear-gradient(180deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.04) 48%,rgba(0,0,0,.12) 100%),linear-gradient(135deg,var(--forest),var(--forest2));border-color:rgba(255,255,255,.22);color:#FFD166;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),inset 0 -1.5px 2.5px rgba(0,0,0,.22),0 8px 18px -6px rgba(31,78,61,.48),0 2px 5px -1px rgba(20,53,40,.25)}
@@ -455,9 +459,11 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-
+
+
 </head>
-<body>
+<body>
+
 <div id="nichGate" style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483647;background:linear-gradient(160deg,#143528,#1F4E3D 60%,#143528);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
 <div style="background:#FAF8F5;border-radius:18px;padding:28px 24px;max-width:340px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.45)">
 <div style="font-size:44px;line-height:1">🌱</div>
@@ -490,7 +496,6 @@ pw.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
 setTimeout(function(){try{pw.focus();}catch(e){}},100);
 })();
 </script>
-
 <svg style="display:none" aria-hidden="true">
 <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13C12 9 9 7 5 7c0 4 3 6 7 6Z"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6Z"/></symbol>
 <symbol id="i-cal-sprout" viewBox="0 0 24 24"><path d="M8 2.8v3.4M16 2.8v3.4"/><rect x="3.2" y="5.6" width="17.6" height="15.6" rx="3.2"/><path d="M12 18.2v-4.6"/><path d="M12 13.6c0-2.5-1.8-3.9-4.3-3.9 0 2.5 1.8 3.9 4.3 3.9Z"/><path d="M12 13.6c0-2.5 1.8-3.9 4.3-3.9 0 2.5-1.8 3.9-4.3 3.9Z"/></symbol>
@@ -1563,6 +1568,7 @@ function presentSheet(){
   sh.style.transition=''; sh.style.transform='';
   bd.style.transition=''; bd.style.opacity='';
   sh.scrollTop=0;
+  var sb0=document.getElementById('shBody'); if(sb0) sb0.scrollTop=0;
   sh.classList.add('animating');
   /* Коммитим стартовую позицию translate3d(0,105%,0) с уже готовым контентом до первого кадра вылета */
   void sh.offsetHeight;
